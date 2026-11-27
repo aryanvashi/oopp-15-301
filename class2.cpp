@@ -47,12 +47,16 @@ class comp{
     // }
     friend comp operator+ (comp c,comp d);
     friend comp operator+ (comp c,int d);
+    friend comp operator+ (int c,comp d);
 };
 comp operator+ (comp c,comp d){
     return comp(c.real+d.real,c.img+d.img);
 }
 comp operator+ (comp c, int d){
     return comp(c.real+ d, c.img+d);
+}
+comp operator+ (int c, comp d){
+    return comp(c+d.real, c+d.img);
 }
 int main(){
     comp c1(3,4);
@@ -63,6 +67,8 @@ int main(){
     c3.show();   
     comp c4= c1+ c2;
     c4.show();
+    comp c5= 5+ c1;
+    c5.show();
     return 0;
 }
 
