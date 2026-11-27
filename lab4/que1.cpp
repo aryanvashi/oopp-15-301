@@ -10,19 +10,30 @@ public:
     Item(string itemName, int itemQuantity, double itemPrice)
         : name(move(itemName)), quantity(itemQuantity), price(itemPrice) {}
 };
+
 void displayCart(const vector<Item>& cart) {
     if (cart.empty()) {
         cout << "\nCart is empty.\n";
         return;
     }
 
-    cout << "\nItem Name | Qty | Unit Price | Subtotal\n";
+    cout << "\n" << string(62, '-') << "\n";
+    cout << left << setw(24) << "Item Name"
+         << right << setw(10) << "Qty"
+         << right << setw(14) << "Unit Price"
+         << right << setw(14) << "Subtotal" << "\n";
+    cout << string(62, '-') << "\n";
+
     for (const auto& item : cart) {
         auto subtotal = item.quantity * item.price;
-        cout << item.name << " | " << item.quantity << " | "
-             << item.price << " | " << subtotal << "\n";
+        cout << left << setw(24) << item.name
+             << right << setw(10) << item.quantity
+             << right << setw(14) << fixed << setprecision(2) << item.price
+             << right << setw(14) << fixed << setprecision(2) << subtotal << "\n";
     }
+    cout << string(62, '-') << "\n";
 }
+
 double calculateTotal(const vector<Item>& cart) {
     auto total = 0.0;
     for (const auto& item : cart) {
@@ -30,6 +41,7 @@ double calculateTotal(const vector<Item>& cart) {
     }
     return total;
 }
+
 void applyDiscount(vector<Item>& cart) {
     for (auto& item : cart) {
         if (item.price > 1000.0) {
@@ -37,6 +49,7 @@ void applyDiscount(vector<Item>& cart) {
         }
     }
 }
+
 Item findMostExpensiveItem(const vector<Item>& cart) {
     if (cart.empty()) {
         throw runtime_error("Cannot find most expensive item in an empty cart.");
@@ -50,25 +63,33 @@ Item findMostExpensiveItem(const vector<Item>& cart) {
     }
     return mostExpensive;
 }
+
 int main() {
     vector<Item> cart = {
-        {"Headphones", 1, 2499.0},
-        {"Keyboard", 1, 1850.0},
-        {"USB Cable", 2, 399.0},
+        {"Wireless Headphones", 1, 2499.0},
+        {"Mechanical Keyboard", 1, 1850.0},
+        {"USB-C Cable", 2, 399.0},
         {"Mouse Pad", 1, 650.0}
     };
 
+    cout << "Initial Cart:";
     displayCart(cart);
-    cout << "Initial Total: " << calculateTotal(cart) << "\n";
+
+    auto initialTotal = calculateTotal(cart);
+    cout << "Total Amount Payable (Before Discount): Rs."
+         << fixed << setprecision(2) << initialTotal << "\n";
 
     auto priciest = findMostExpensiveItem(cart);
-    cout << "Most Expensive Item: " << priciest.name << " (" << priciest.price << ")\n";
+    cout << "Highest Unit Price Item: " << priciest.name
+         << " (Rs." << fixed << setprecision(2) << priciest.price << ")\n";
 
     applyDiscount(cart);
+    cout << "\nCart After Applying 10% Discount on Items > Rs.1000:";
     displayCart(cart);
-    cout << "Updated Total: " << calculateTotal(cart) << "\n";
+
+    auto updatedTotal = calculateTotal(cart);
+    cout << "Updated Cart Total (After Discount): Rs."
+         << fixed << setprecision(2) << updatedTotal << "\n";
 
     return 0;
 }
-
-
