@@ -23,3 +23,11 @@ void displayCart(const vector<Item>& cart) {
              << item.price << " | " << subtotal << "\n";
     }
 }
+double calculateTotal(const vector<Item>& cart) {
+    auto total = 0.0;
+    for (const auto& item : cart) {
+        total += item.quantity * item.price;
+    }
+    return total;
+}
+
