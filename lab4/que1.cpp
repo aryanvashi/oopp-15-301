@@ -50,4 +50,25 @@ Item findMostExpensiveItem(const vector<Item>& cart) {
     }
     return mostExpensive;
 }
+int main() {
+    vector<Item> cart = {
+        {"Headphones", 1, 2499.0},
+        {"Keyboard", 1, 1850.0},
+        {"USB Cable", 2, 399.0},
+        {"Mouse Pad", 1, 650.0}
+    };
+
+    displayCart(cart);
+    cout << "Initial Total: " << calculateTotal(cart) << "\n";
+
+    auto priciest = findMostExpensiveItem(cart);
+    cout << "Most Expensive Item: " << priciest.name << " (" << priciest.price << ")\n";
+
+    applyDiscount(cart);
+    displayCart(cart);
+    cout << "Updated Total: " << calculateTotal(cart) << "\n";
+
+    return 0;
+}
+
 
