@@ -30,4 +30,17 @@ double calculateTotal(const vector<Item>& cart) {
     }
     return total;
 }
+Item findMostExpensiveItem(const vector<Item>& cart) {
+    if (cart.empty()) {
+        throw runtime_error("Cannot find most expensive item in an empty cart.");
+    }
+
+    auto mostExpensive = cart.front();
+    for (const auto& item : cart) {
+        if (item.price > mostExpensive.price) {
+            mostExpensive = item;
+        }
+    }
+    return mostExpensive;
+}
 
