@@ -1,0 +1,13 @@
+STANDARD TEMPLATE LIBRARY
+a. Container=
+ 1. Sequencial:- Vector, Array, Stack, Queue, Pair
+ 2. Non Sequencial:-
+ Ordered: Map,Multimap, Set, Multiset,
+ Unordered: Unordered_map, Unordered_set
+b. Algorithm=
+ upper_bound, lowe_bound, sort(comparator), max_element, min_element, accumulate, reverse, count, find, next_permutation, prev_permutation
+c. Iterators=
+ point to memory address of containers begin(), end()
+d. Functors= 
+ A class that may act as a function is
+
